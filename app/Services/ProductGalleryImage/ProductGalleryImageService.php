@@ -41,7 +41,6 @@ class ProductGalleryImageService
     }
     }
 
-
     public function update(
     ProductGalleryImage $gallery,
     UploadedFile $image

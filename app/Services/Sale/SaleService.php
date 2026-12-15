@@ -67,19 +67,18 @@ class SaleService
 
         // Memperbarui total harga transaksi
         $sale->update([
-            'total_price' => number_format(
-                $total / 100, 2, '.', ''
-            ),
-        ]);
+            'invoice_number' => 'INV-' . str_pad($sale->id, 6, '0', STR_PAD_LEFT),
+            'total_price' => number_format($total / 100, 2, '.', ''),
+    ]);
 
         return $sale->load('details');
     });
-}
+    }
 
     public function show(Sale $sale)
-{
+    {
     return $sale->load('details.product');
-}
+    }
 
     public function __construct()
     {

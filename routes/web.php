@@ -3,6 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\CategoryController;
+use App\Http\Controllers\Web\ProductController;
+use App\Http\Controllers\Web\ProductMainImageController;
+use App\Http\Controllers\Web\ProductGalleryImageController;
+use App\Http\Controllers\Web\SaleController;
 
 Route::get('/', [DashboardController::class, 'index'])
     ->name('dashboard');
@@ -24,3 +28,60 @@ Route::put('/categories/{category}',
 Route::delete('/categories/{category}',
     [CategoryController::class, 'destroy'])
     ->name('categories.destroy');
+
+Route::get('/products', [ProductController::class, 'index'])
+    ->name('products.index');
+
+Route::get('/products/create', [ProductController::class, 'create'])
+    ->name('products.create');
+
+Route::post('/products', [ProductController::class, 'store'])
+    ->name('products.store');
+
+Route::get('/products/{product}/edit',
+    [ProductController::class, 'edit'])
+    ->name('products.edit');
+
+Route::put('/products/{product}',
+    [ProductController::class, 'update'])
+    ->name('products.update');
+
+Route::delete('/products/{product}',
+    [ProductController::class, 'destroy'])
+    ->name('products.destroy');
+
+Route::post('/products/{product}/main-image',
+    [ProductMainImageController::class, 'store'])
+    ->name('products.main-image.store');
+
+Route::put('/products/{product}/main-image',
+    [ProductMainImageController::class, 'update'])
+    ->name('products.main-image.update');
+
+Route::delete('/products/{product}/main-image',
+    [ProductMainImageController::class, 'destroy'])
+    ->name('products.main-image.destroy');
+
+Route::post('/products/{product}/galleries',
+    [ProductGalleryImageController::class, 'store'])
+    ->name('products.galleries.store');
+
+Route::put('/products/{product}/galleries/{gallery}',
+    [ProductGalleryImageController::class, 'update'])
+    ->name('products.galleries.update');
+
+Route::delete('/products/{product}/galleries/{gallery}',
+    [ProductGalleryImageController::class, 'destroy'])
+    ->name('products.galleries.destroy');
+
+Route::get('/sales/create', [SaleController::class, 'create'])
+    ->name('sales.create');
+
+Route::post('/sales', [SaleController::class, 'store'])
+    ->name('sales.store');  
+
+Route::get('/sales', [SaleController::class, 'index'])
+    ->name('sales.index');
+
+Route::get('/sales/{sale}', [SaleController::class, 'show'])
+    ->name('sales.show');

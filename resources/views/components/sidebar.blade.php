@@ -9,17 +9,13 @@
 
        <a href="{{ route('categories.index') }}"class="nav-link text-dark">Kategori</a>
 
-        <a href="#" class="nav-link text-dark">
-            Produk
-        </a>
+        <a href="{{ route('products.index') }}"
+         class="nav-link text-dark">Produk</a>
 
-        <a href="#" class="nav-link text-dark">
-            Transaksi
-        </a>
+        <a href="{{ route('sales.create') }}"
+        class="nav-link text-dark">Transaksi</a>
 
-        <a href="#" class="nav-link text-dark">
-            Riwayat Penjualan
-        </a>
+        <a href="{{ route('sales.index') }}" class="nav-link text-dark">Riwayat Penjualan</a>
     </div>
 
 </aside>

@@ -46,73 +46,69 @@ class ProductMainImageService
         }
     }
 
-public function update(
-    Product $product,
-    UploadedFile $image,
-    bool $deleteOldImage = true
-): ProductMainImage {
+        public function update(
+        Product $product,
+        UploadedFile $image,
+        bool $deleteOldImage = true
+    ):  ProductMainImage {
 
-    // Ambil record gambar utama
-    $mainImage = $product->mainImage()->firstOrFail();
+        // Ambil record gambar utama
+        $mainImage = $product->mainImage()->firstOrFail();
 
-    // Simpan path gambar lama
-    $oldImage = $mainImage->image_url;
+        // Simpan path gambar lama
+        $oldImage = $mainImage->image_url;
 
-    // Simpan gambar baru
-    $newImage = $image->store('products', 'public');
+        // Simpan gambar baru
+        $newImage = $image->store('products', 'public');
 
-    // Pastikan penyimpanan berhasil
-    if (!$newImage) {
-        throw new \RuntimeException(
-            'Gagal menyimpan gambar baru.'
-        );
+        // Pastikan penyimpanan berhasil
+        if (!$newImage) {
+            throw new \RuntimeException('Gagal menyimpan gambar baru.');
     }
 
-    try {
+         try {
 
-        // Update referensi gambar pada database
-        if (!$mainImage->update([
-            'image_url' => $newImage,
-        ])) {
-            throw new \RuntimeException(
-                'Gagal memperbarui gambar utama.'
-            );
+            // Update referensi gambar pada database
+            if (!$mainImage->update([
+                'image_url' => $newImage,
+            ])) {
+                throw new \RuntimeException('Gagal memperbarui gambar utama.');
         }
 
     } catch (\Throwable $e) {
 
         // Hapus gambar baru jika update gagal
         Storage::disk('public')->delete($newImage);
-
         throw $e;
     }
 
-    // Hapus gambar lama jika diizinkan
-    if ($deleteOldImage && $oldImage && $oldImage !== $newImage) {
-        Storage::disk('public')->delete($oldImage);
+         // Hapus gambar lama jika diizinkan
+        if ($deleteOldImage && $oldImage && $oldImage !== $newImage) {
+            Storage::disk('public')->delete($oldImage);
     }
 
-    return $mainImage;
-}
+        return $mainImage;
+    }
+        public function delete(Product $product): bool
+    {
+            // Ambil data gambar utama
+            $mainImage = $product->mainImage()->firstOrFail();
 
-public function delete(Product $product): bool
-{
-    // Ambil path gambar utama sebelum produk dihapus
-    $imagePath = $product->mainImage()->value('image_url');
+            // Simpan path gambar
+            $imagePath = $mainImage->image_url;
 
-    // Hapus produk dari database
-    $deleted = $product->delete();
+            // Hapus data gambar utama dari database
+            $deleted = $mainImage->delete();
 
-    // Pastikan produk berhasil dihapus
-    if (!$deleted) {
-        return false;
+            if (!$deleted) {
+            return false;
     }
 
-    // Hapus file gambar dari storage
-    if ($imagePath) {
-        Storage::disk('public')->delete($imagePath);
+             // Hapus file gambar dari storage
+            if ($imagePath) {
+            Storage::disk('public')->delete($imagePath);
     }
 
-    return true;
-}
+        return true;
+    }
 }
