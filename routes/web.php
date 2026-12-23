@@ -7,6 +7,7 @@ use App\Http\Controllers\Web\ProductController;
 use App\Http\Controllers\Web\ProductMainImageController;
 use App\Http\Controllers\Web\ProductGalleryImageController;
 use App\Http\Controllers\Web\SaleController;
+use App\Http\Controllers\Auth\AuthController;
 
 Route::get('/', [DashboardController::class, 'index'])
     ->name('dashboard');
@@ -85,3 +86,19 @@ Route::get('/sales', [SaleController::class, 'index'])
 
 Route::get('/sales/{sale}', [SaleController::class, 'show'])
     ->name('sales.show');
+
+// Authentication
+Route::middleware('guest')->group(function () {
+
+    Route::get('/login', [AuthController::class, 'showLoginForm'])
+        ->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1')
+        ->name('login.store');
+
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');

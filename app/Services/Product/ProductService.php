@@ -18,9 +18,23 @@ class ProductService
     }
     
     // Mengambil semua produk
-    public function get()
+    private function query(?string $search = null)
     {
-        return Product::with(['category','mainImage','galleries',])->latest()->get();;
+    return Product::with(['category', 'mainImage', 'galleries'])
+        ->when($search !== null && $search !== '', function ($query) use ($search) {
+            $query->where('name', 'like', '%' . $search . '%');
+        })
+        ->latest();
+    }
+
+    public function get(?string $search = null)
+    {
+    return $this->query($search)->get();
+    }
+
+    public function paginate(?string $search = null)
+    {
+    return $this->query($search)->paginate(5);
     }
 
     // Menambahkan produk

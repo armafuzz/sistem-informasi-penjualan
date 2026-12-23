@@ -1,52 +1,44 @@
-@extends('layouts.app')
+
+@extends('layouts.tailwind')
 
 @section('title', 'Dashboard')
 
 @section('content')
 
-    <h2 class="mb-1">Dashboard</h2>
-    <p class="text-muted">Ringkasan sistem penjualan</p>
+    {{-- Header Dashboard --}}
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-800">
+            Dashboard
+        </h2>
 
-    <div class="row g-3">
+        <p class="mt-1 text-sm text-slate-500">
+            Ringkasan sistem informasi penjualan.
+        </p>
+    </div>
 
-        <div class="col-md-3">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h6>Total Kategori</h6>
-                    <h3>{{ $summary['total_categories'] }}</h3>
-                </div>
-            </div>
-        </div>
+    {{-- Ringkasan Data --}}
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
-        <div class="col-md-3">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h6>Total Produk</h6>
-                    <h3>{{ $summary['total_products'] }}</h3>
-                </div>
-            </div>
-        </div>
+        <x-dashboard-card
+            label="Total Kategori"
+            :value="$summary['total_categories']"
+        />
 
-        <div class="col-md-3">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h6>Total Transaksi</h6>
-                    <h3>{{ $summary['total_sales'] }}</h3>
-                </div>
-            </div>
-        </div>
+        <x-dashboard-card
+            label="Total Produk"
+            :value="$summary['total_products']"
+        />
 
-        <div class="col-md-3">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h6>Total Penjualan</h6>
-                    <h4>
-                        Rp{{ number_format($summary['total_revenue'], 0, ',', '.') }}
-                    </h4>
-                </div>
-            </div>
-        </div>
+        <x-dashboard-card
+            label="Total Transaksi"
+            :value="$summary['total_sales']"
+        />
+
+        <x-dashboard-card
+            label="Total Penjualan"
+            :value="'Rp' . number_format($summary['total_revenue'], 2, ',', '.')"
+        />
 
     </div>
 
-@endsection     
+@endsection

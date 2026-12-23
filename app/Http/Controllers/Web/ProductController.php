@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Models\Product;
+use App\Models\Category;
 use App\Http\Controllers\Controller;
 use App\Services\Product\ProductService;
 use App\Services\Category\CategoryService;
@@ -18,12 +19,32 @@ class ProductController extends Controller
     {
         $this->productService = $productService;
     }
-
-    public function index()
+    
+    public function index(Request $request)
     {
-        $products = $this->productService->get();
+    $validated = $request->validate([
+        'search' => ['nullable', 'string', 'max:150'],
+        'category_id' => ['nullable', 'integer', 'exists:categories,id'],
+    ]);
 
-        return view('products.index', compact('products'));
+    $search = $validated['search'] ?? '';
+
+    $categoryId = isset($validated['category_id'])
+        ? (int) $validated['category_id']
+        : null;
+
+    $categories = Category::orderBy('name')->get();
+
+    $products = $this->productService
+        ->paginate($search, $categoryId)
+        ->withQueryString();
+
+    return view('products.index', compact(
+        'products',
+        'categories',
+        'search',
+        'categoryId'
+    ));
     }
 
     public function create(CategoryService $categoryService)
